@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GhostRun Trace Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">GhostRun</div>
+          <h1>Trace Desk</h1>
+        </div>
+        <div id="health" class="health">Checking services...</div>
+      </header>
+
+      <section class="lookup">
+        <div class="search-row">
+          <select id="type">
+            <option value="auto">Auto</option>
+            <option value="bookingId">Booking ID</option>
+            <option value="itineraryId">Itinerary ID</option>
+            <option value="paymentId">Payment ID</option>
+            <option value="requestId">Request ID</option>
+          </select>
+          <input id="query" placeholder="Paste booking ID, itinerary ID, payment ID, or request ID" autocomplete="off" />
+          <button id="search">Search</button>
+        </div>
+        <div class="chips">
+          <button data-question="Why did this booking fail?">Why failed?</button>
+          <button data-question="Which payment gateway was selected and why?">Gateway path</button>
+          <button data-question="What was the last successful step before failure?">Last good step</button>
+          <button data-question="Which risk or feature checks affected this flow?">Risk checks</button>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <aside class="results">
+          <div class="panel-title">Matches</div>
+          <div id="results" class="result-list empty">Search for a trace.</div>
+        </aside>
+
+        <section class="trace">
+          <div id="summary" class="summary empty">Select a trace to inspect.</div>
+          <div class="workspace">
+            <div class="timeline">
+              <div class="panel-title">Execution</div>
+              <div id="timeline" class="timeline-list empty">No trace loaded.</div>
+            </div>
+            <aside class="details">
+              <div class="tabs">
+                <button class="tab active" data-tab="frame">Frame</button>
+                <button class="tab" data-tab="ask">Ask</button>
+              </div>
+              <div id="frame-tab" class="tab-panel">
+                <div id="frameDetails" class="empty">Pick a frame.</div>
+              </div>
+              <div id="ask-tab" class="tab-panel hidden">
+                <textarea id="question" placeholder="Ask about this booking..."></textarea>
+                <button id="ask">
+                  <span class="btn-label">Ask Ollama</span>
+                  <span class="btn-spinner hidden" aria-hidden="true"></span>
+                </button>
+                <div id="answer" class="answer empty">Answers will cite frame IDs when possible.</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

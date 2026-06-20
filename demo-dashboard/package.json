@@ -1,0 +1,13 @@
+{
+  "name": "ghostrun-demo-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^6.20.0"
+  }
+}

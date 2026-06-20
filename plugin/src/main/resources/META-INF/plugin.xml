@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>com.headout.ghostrun</id>
+    <name>GhostRun</name>
+    <vendor email="prottayray@gmail.com" url="https://github.com/Prottay-Ray/ghostrun">Prottay Ray</vendor>
+
+    <description><![CDATA[
+        <b>GhostRun</b> — time-travel debugger for a production requestId.
+        Paste a requestId to replay a captured checkout/payment request inside the IDE: step
+        forward AND backward through the real source, inspect the real captured values, see which
+        branch each conditional took, and fork the timeline to explore the path not taken.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionPointName="com.intellij">
+        <toolWindow
+            id="GhostRun"
+            anchor="bottom"
+            icon="AllIcons.Toolwindows.ToolWindowDebugger"
+            factoryClass="com.headout.ghostrun.plugin.ui.ReplayToolWindowFactory"/>
+        <jbProtocolCommand implementation="com.headout.ghostrun.plugin.protocol.ReplayProtocolHandler"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="com.headout.ghostrun.open"
+            class="com.headout.ghostrun.plugin.ui.OpenGhostRunAction"
+            text="Open GhostRun Replay"
+            description="Open the GhostRun time-travel replay tool window">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

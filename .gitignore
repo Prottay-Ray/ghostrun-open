@@ -1,0 +1,14 @@
+.gradle/
+build/
+out/
+.intellijPlatform/
+*.iml
+.idea/
+.kotlin/
+local.properties
+
+# Offline demo exports (regenerated; never the source of truth)
+*.local-trace.json
+
+# Secrets — Mongo URI / LLM keys live in the environment, never the repo
+.env
